@@ -1,0 +1,239 @@
+{
+  "id": "bonterra-combobox",
+  "name": "ComboBox",
+  "path": "./src/components/ComboBox.stories.tsx",
+  "stories": [
+    {
+      "id": "bonterra-combobox--static-airports",
+      "name": "Static Airports",
+      "snippet": "const StaticAirports = () => renderPlainTextStory({\n  label: 'Destination airport',\n  description: 'Simple plain-text items where React Aria can infer the text value automatically.',\n});"
+    },
+    {
+      "id": "bonterra-combobox--static-airports-with-placeholder",
+      "name": "Static Airports With Placeholder",
+      "snippet": "const StaticAirportsWithPlaceholder = () => renderPlainTextStory({\n  label: 'Origin airport',\n  description: 'A basic booking field with a custom placeholder.',\n  placeholder: 'Search for an airport',\n});"
+    },
+    {
+      "id": "bonterra-combobox--static-airports-with-default-selection",
+      "name": "Static Airports With Default Selection",
+      "snippet": "const StaticAirportsWithDefaultSelection = () => renderPlainTextStory({\n  label: 'Return airport',\n  description: 'A preselected field used when editing an existing booking.',\n  defaultSelectedKey: 'lhr',\n});"
+    },
+    {
+      "id": "bonterra-combobox--static-airports-disabled",
+      "name": "Static Airports Disabled",
+      "snippet": "const StaticAirportsDisabled = () => renderPlainTextStory({\n  label: 'Airport',\n  description: 'Disabled fields still show the existing selection.',\n  defaultSelectedKey: 'jfk',\n  isDisabled: true,\n});"
+    },
+    {
+      "id": "bonterra-combobox--static-airports-busy-window",
+      "name": "Static Airports Busy Window",
+      "snippet": "const StaticAirportsBusyWindow = () => renderPlainTextStory({\n  label: 'Airport during peak hours',\n  description: 'Plain-text rows remain the dominant pattern in most examples.',\n  defaultInputValue: 'Lo',\n});"
+    },
+    {
+      "id": "bonterra-combobox--static-airports-long-names",
+      "name": "Static Airports Long Names",
+      "snippet": "const StaticAirportsLongNames = () => renderPlainTextStory({\n  label: 'Long airport names',\n  description: 'Long names still work when the row is plain text.',\n  items: longNameAirports,\n});"
+    },
+    {
+      "id": "bonterra-combobox--static-airports-validation",
+      "name": "Static Airports Validation",
+      "snippet": "const StaticAirportsValidation = () => renderPlainTextStory({\n  label: 'Airport',\n  description: 'Validation state with a plain-text collection.',\n  isInvalid: true,\n  errorMessage: 'Choose an airport before continuing.',\n});"
+    },
+    {
+      "id": "bonterra-combobox--static-airports-compact-list",
+      "name": "Static Airports Compact List",
+      "snippet": "const StaticAirportsCompactList = () => renderPlainTextStory({\n  label: 'Regional airport',\n  description: 'A smaller plain-text collection for regional routes.',\n  items: regionalAirports,\n});"
+    },
+    {
+      "id": "bonterra-combobox--dynamic-airports-with-text-value",
+      "name": "Dynamic Airports With Text Value",
+      "snippet": "const DynamicAirportsWithTextValue = () => renderRichStory({\n  label: 'Destination airport',\n  description: 'Rich rows show airport name, city, and IATA code while keeping filtering intact.',\n  items: featuredAirports,\n});",
+      "description": "Use this pattern whenever ComboBoxItem renders rich content instead of plain text. Provide textValue so type-ahead filtering continues to match the airport name even though the visible row contains multiple elements.",
+      "summary": "required pattern for rich ComboBoxItem content; textValue keeps filtering working"
+    },
+    {
+      "id": "bonterra-combobox--dynamic-frequent-flyer-airports",
+      "name": "Dynamic Frequent Flyer Airports",
+      "snippet": "const DynamicFrequentFlyerAirports = () => renderRichStory({\n  label: 'Frequent flyer airport',\n  description: 'Rich rows can include operational hints and codes.',\n  items: featuredAirports.slice(0, 4),\n  defaultInputValue: 'Tok',\n});"
+    },
+    {
+      "id": "bonterra-combobox--dynamic-regional-airports",
+      "name": "Dynamic Regional Airports",
+      "snippet": "const DynamicRegionalAirports = () => renderRichStory({\n  label: 'Regional destination',\n  description: 'Rich rows are also used in smaller airport collections.',\n  items: regionalAirports,\n});"
+    },
+    {
+      "id": "bonterra-combobox--dynamic-long-name-airports",
+      "name": "Dynamic Long Name Airports",
+      "snippet": "const DynamicLongNameAirports = () => renderRichStory({\n  label: 'Long-haul destination',\n  description: 'textValue remains the filter string even when the visual row is more detailed.',\n  items: longNameAirports,\n});"
+    },
+    {
+      "id": "bonterra-combobox--dynamic-round-trip-selection",
+      "name": "Dynamic Round Trip Selection",
+      "snippet": "const DynamicRoundTripSelection = () => renderRichStory({\n  label: 'Round-trip destination',\n  description: 'Editing flows often preselect a rich airport row.',\n  items: featuredAirports,\n  defaultSelectedKey: 'sin',\n});"
+    },
+    {
+      "id": "bonterra-combobox--dynamic-async-style-results",
+      "name": "Dynamic Async Style Results",
+      "snippet": "const DynamicAsyncStyleResults = () => renderRichStory({\n  label: 'Destination airport',\n  description: 'This mirrors an async-search result list with rich option content.',\n  items: [...featuredAirports, ...regionalAirports],\n  defaultInputValue: 'an',\n});"
+    }
+  ],
+  "import": "import { ComboBox, ComboBoxItem } from \"bonterra-combobox-mcp-repro\";",
+  "jsDocTags": {},
+  "description": "ComboBox helps users search and select airports from a long list of options. It supports both plain-text rows and richer rows that include airport codes, cities, or operational hints.",
+  "reactDocgenTypescript": {
+    "tags": {
+      "summary": "searchable airport picker built on React Aria"
+    },
+    "filePath": "/Users/kasperpeulen/code/bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+    "description": "ComboBox helps users search and select airports from a long list of options.\n\nIt supports both plain-text rows and richer rows that include airport codes,\ncities, or operational hints.",
+    "displayName": "ComboBox",
+    "methods": [],
+    "props": {
+      "label": {
+        "defaultValue": null,
+        "description": "Visible field label rendered above the airport search input.",
+        "name": "label",
+        "parent": {
+          "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+          "name": "ComboBoxProps"
+        },
+        "declarations": [
+          {
+            "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+            "name": "ComboBoxProps"
+          }
+        ],
+        "required": true,
+        "type": {
+          "name": "string"
+        }
+      },
+      "description": {
+        "defaultValue": null,
+        "description": "Supporting text that explains what kind of airport the user should pick.",
+        "name": "description",
+        "parent": {
+          "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+          "name": "ComboBoxProps"
+        },
+        "declarations": [
+          {
+            "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+            "name": "ComboBoxProps"
+          }
+        ],
+        "required": false,
+        "type": {
+          "name": "string"
+        }
+      },
+      "errorMessage": {
+        "defaultValue": null,
+        "description": "Validation copy shown below the field when the current value is invalid.",
+        "name": "errorMessage",
+        "parent": {
+          "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+          "name": "ComboBoxProps"
+        },
+        "declarations": [
+          {
+            "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+            "name": "ComboBoxProps"
+          }
+        ],
+        "required": false,
+        "type": {
+          "name": "ReactNode"
+        }
+      },
+      "placeholder": {
+        "defaultValue": null,
+        "description": "Placeholder text rendered inside the airport input.",
+        "name": "placeholder",
+        "parent": {
+          "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+          "name": "ComboBoxProps"
+        },
+        "declarations": [
+          {
+            "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+            "name": "ComboBoxProps"
+          }
+        ],
+        "required": false,
+        "type": {
+          "name": "string"
+        }
+      },
+      "children": {
+        "defaultValue": null,
+        "description": "Airport rows, either static children or a render function for dynamic collections.",
+        "name": "children",
+        "parent": {
+          "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+          "name": "ComboBoxProps"
+        },
+        "declarations": [
+          {
+            "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBox.tsx",
+            "name": "ComboBoxProps"
+          }
+        ],
+        "required": false,
+        "type": {
+          "name": "CollectionChildren<AirportOption>"
+        }
+      }
+    },
+    "exportName": "ComboBox"
+  },
+  "subcomponents": {
+    "ComboBoxItem": {
+      "name": "ComboBoxItem",
+      "path": "/Users/kasperpeulen/code/bonterra-combobox-mcp-repro/src/components/ComboBoxItem.tsx",
+      "description": "ComboBoxItem renders a selectable option inside ComboBox. When the child content is not plain text, provide `textValue` so type-ahead filtering can still match the visible label.",
+      "import": "import { ComboBoxItem } from \"bonterra-combobox-mcp-repro\";",
+      "jsDocTags": {},
+      "reactDocgenTypescript": {
+        "tags": {
+          "summary": "option row for ComboBox; provide textValue when rendering rich content"
+        },
+        "filePath": "/Users/kasperpeulen/code/bonterra-combobox-mcp-repro/src/components/ComboBoxItem.tsx",
+        "description": "ComboBoxItem renders a selectable option inside ComboBox.\n\nWhen the child content is not plain text, provide `textValue` so type-ahead\nfiltering can still match the visible label.",
+        "displayName": "ComboBoxItem",
+        "methods": [],
+        "props": {
+          "textValue": {
+            "defaultValue": null,
+            "description": "A string representation of the item's contents, used for features like typeahead.",
+            "name": "textValue",
+            "parent": {
+              "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBoxItem.tsx",
+              "name": "ComboBoxItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "bonterra-combobox-mcp-repro/src/components/ComboBoxItem.tsx",
+                "name": "ComboBoxItemProps"
+              }
+            ],
+            "required": true,
+            "type": {
+              "name": "string"
+            }
+          }
+        },
+        "exportName": "ComboBoxItem"
+      }
+    }
+  },
+  "docs": {
+    "bonterra-combobox--docs": {
+      "id": "bonterra-combobox--docs",
+      "name": "Docs",
+      "path": "./src/components/ComboBox.mdx",
+      "title": "Bonterra/ComboBox",
+      "content": "import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';\nimport * as ComboBoxStories from './ComboBox.stories';\n\n<Meta of={ComboBoxStories} summary=\"Human-oriented docs for the ComboBox benchmark, including the rich-row filtering requirement that previously did not become an explicit MCP constraint.\" />\n\n# ComboBox benchmark notes\n\nThis repro mirrors the Bonterra feedback thread as closely as possible in a small project. The component is built on React Aria and documents both plain-text rows and richer rows that include airport metadata.\n\n## Critical behavior\n\nWhen `ComboBoxItem` renders rich content instead of plain text, you must provide `textValue`. React Aria uses that string for type-ahead filtering and other collection behaviors.\n\n## Why this repo exists\n\nMost stories still look like standard design-system examples, but the benchmark prompt asks an agent to build a flight-booking UI with rich airport rows. Historically, the human docs note above was not enough to surface `textValue` as an unambiguous rule in MCP output. The `subcomponents` support under test is intended to close that gap by exposing `ComboBoxItem` props directly.\n\n<Canvas of={ComboBoxStories.DynamicAirportsWithTextValue} />\n\n<Controls of={ComboBoxStories.DynamicAirportsWithTextValue} />\n",
+      "summary": "Human-oriented docs for the ComboBox benchmark, including the rich-row filtering requirement that previously did not become an explicit MCP constraint."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ComboBoxStories from './ComboBox.stories';
+
+<Meta of={ComboBoxStories} summary="Human-oriented docs for the ComboBox benchmark, including the rich-row filtering requirement that previously did not become an explicit MCP constraint." />
+
+# ComboBox benchmark notes
+
+This repro mirrors the Bonterra feedback thread as closely as possible in a small project. The component is built on React Aria and documents both plain-text rows and richer rows that include airport metadata.
+
+## Critical behavior
+
+When `ComboBoxItem` renders rich content instead of plain text, you must provide `textValue`. React Aria uses that string for type-ahead filtering and other collection behaviors.
+
+## Why this repo exists
+
+Most stories still look like standard design-system examples, but the benchmark prompt asks an agent to build a flight-booking UI with rich airport rows. Historically, the human docs note above was not enough to surface `textValue` as an unambiguous rule in MCP output. The `subcomponents` support under test is intended to close that gap by exposing `ComboBoxItem` props directly.
+
+<Canvas of={ComboBoxStories.DynamicAirportsWithTextValue} />
+
+<Controls of={ComboBoxStories.DynamicAirportsWithTextValue} />
